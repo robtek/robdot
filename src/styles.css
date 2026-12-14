@@ -1,4 +1,4 @@
-/* Rob Concha: cobalt field, white paper, brand orange as the one accent. */
+/* Rob: cobalt field, white paper, brand orange as the one accent. */
 
 :root {
   --cobalt: #2340d4;
@@ -127,8 +127,9 @@ a { color: inherit; }
   width: 9px; height: 9px; border-radius: 50%; background: var(--green);
   box-shadow: 0 0 0 4px rgba(49,209,124,.25);
 }
+.hero__hi { margin-top: 1.6rem; font: 700 clamp(1.3rem, 2.2vw, 1.75rem)/1.2 var(--display); color: #fff; }
 .hero h1 {
-  margin: 1.4rem 0 1.3rem;
+  margin: .5rem 0 1.3rem;
   font-size: clamp(2.7rem, 6.6vw, 5.4rem); font-weight: 900; line-height: .98; letter-spacing: -0.035em;
   max-width: 11ch;
 }
@@ -272,7 +273,8 @@ a { color: inherit; }
 
 /* about */
 .about { background: var(--ink); color: #fff; padding: var(--sec) 0; }
-.about__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.about__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.4rem clamp(2rem, 6vw, 5rem); align-items: start; }
+.about__title { grid-column: 1 / -1; font-size: clamp(1.1rem, 1.6vw, 1.3rem); font-weight: 700; letter-spacing: 0; color: var(--orange); }
 .about__quote {
   margin: 0; font: 800 clamp(1.8rem, 3.8vw, 3rem)/1.12 var(--display); letter-spacing: -0.02em;
   padding-left: clamp(1rem, 2vw, 1.6rem); border-left: 4px solid var(--orange);

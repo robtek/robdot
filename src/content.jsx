@@ -1,7 +1,7 @@
 // All editable copy lives here. Change words here, not in App.jsx.
 
 export const profile = {
-  name: 'Rob Concha',
+  name: 'Rob',
   short: 'Rob',
   role: 'Senior web developer',
   since: 2009,

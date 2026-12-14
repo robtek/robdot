@@ -44,6 +44,7 @@ function Hero() {
       <div className="wrap hero__grid">
         <div className="hero__copy">
           <p className="hero__status"><i aria-hidden="true" />{profile.available}</p>
+          <p className="hero__hi">Hi, I'm {profile.name}.</p>
           <h1>{profile.headline}</h1>
           <p className="hero__intro">{profile.intro}</p>
           <div className="hero__cta">
@@ -101,6 +102,7 @@ function About() {
   return (
     <section className="about">
       <div className="wrap about__grid">
+        <h2 className="about__title">Meet Rob</h2>
         <blockquote className="about__quote">
           The code is only half of it. Servers, migrations, security and backups are the other half, and both have to hold.
         </blockquote>
