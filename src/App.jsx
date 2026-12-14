@@ -1,283 +1,275 @@
-import { useEffect } from 'react'
-import { profile, ledger, capabilities, gauges, subsystems, focus } from './content.jsx'
-import PartsShowcase from './PartsShowcase.jsx'
+import { useEffect, useState } from 'react'
+import { profile, services, process, ledger, stack } from './content.jsx'
+import Peel from './Peel.jsx'
 
-function Badge({ tone = 'ok', children }) {
-  return <span className={`badge badge--${tone}`}>{children}</span>
-}
+const FORM_ACTION = 'https://formspree.io/f/mjgpykra'
+const YEAR_FROM = 2008
+const YEAR_TO = 2027
+const years = YEAR_TO - YEAR_FROM
 
-// Inline SVG marks, drawn as monochrome so they sit in the HUD palette.
-const STACK = [
-  { name: 'PHP', icon: 'php.svg' },
-  { name: 'WordPress', icon: 'wordpress.svg' },
-  { name: 'React', icon: 'react.svg' },
-  { name: 'JavaScript', icon: 'javascript.svg' },
-  { name: 'Astro', icon: 'astro.svg' },
-  { name: 'Tailwind CSS', icon: 'tailwindcss.svg' },
-  { name: 'Node.js', icon: 'nodedotjs.svg' },
-  { name: 'DigitalOcean', icon: 'digitalocean.svg' },
-  { name: 'Kinsta', icon: 'kinsta.svg' },
-  { name: 'Cloudflare', icon: 'cloudflare.svg' },
-  { name: 'MySQL', icon: 'mysql.svg' },
-  { name: 'AI Automation', icon: 'ai.svg' },
-]
-function StackLogos() {
+function Nav() {
+  const [open, setOpen] = useState(false)
+  const links = [
+    ['#services', 'Services'],
+    ['#process', 'How it works'],
+    ['#experience', 'Experience'],
+  ]
   return (
-    <ul className="logos">
-      {STACK.map((s) => (
-        <li key={s.name} className="logos__item">
-          <img src={s.icon} alt="" loading="lazy" />
-          <span>{s.name}</span>
-        </li>
-      ))}
-    </ul>
+    <header className="nav">
+      <a className="nav__brand" href="#top" aria-label={`${profile.name}, home`}>
+        <span className="nav__mark" aria-hidden="true">R</span>
+        <span>{profile.name}</span>
+      </a>
+      <button
+        type="button"
+        className="nav__toggle"
+        aria-expanded={open}
+        aria-controls="nav-links"
+        onClick={() => setOpen((o) => !o)}
+      >
+        {open ? 'Close' : 'Menu'}
+      </button>
+      <nav id="nav-links" className={`nav__links${open ? ' is-open' : ''}`} onClick={() => setOpen(false)}>
+        {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+        <a className="btn btn--small" href="#contact">Start a project</a>
+      </nav>
+    </header>
   )
 }
 
-export default function App() {
-
-  useEffect(() => {
-    const root = document.documentElement
-    root.classList.add('has-js') // content only hides when JS is actually running
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    // section reveals — IntersectionObserver (reliable even with a pinned section),
-    // content is visible by default and this only adds the entrance
-    const reveals = [...document.querySelectorAll('.reveal')]
-    if (reduced || !('IntersectionObserver' in window)) {
-      reveals.forEach((el) => el.classList.add('is-in'))
-    } else {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting) {
-              en.target.classList.add('is-in')
-              io.unobserve(en.target)
-            }
-          })
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
-      )
-      reveals.forEach((el) => io.observe(el))
-
-      // last-resort failsafe: anything not yet revealed that is on screen shows
-      const failsafe = setTimeout(() => {
-        reveals.forEach((el) => {
-          if (el.classList.contains('is-in')) return
-          const r = el.getBoundingClientRect()
-          if (r.top < window.innerHeight) el.classList.add('is-in')
-        })
-      }, 1800)
-
-      const raf = 0
-      return () => {
-        io.disconnect()
-        clearTimeout(failsafe)
-        root.classList.remove('has-js')
-      }
-    }
-
-  }, [])
-
+function Hero() {
+  const yrs = new Date().getFullYear() - profile.since
   return (
-    <>
-      {/* ── top instrument bar ─────────────────────────────── */}
-      <header className="topbar">
-        <div className="topbar__brand">
-          <div className="topbar__logo">
-            <span>R</span>
+    <section className="hero" id="top">
+      <div className="wrap hero__grid">
+        <div className="hero__copy">
+          <p className="hero__status"><i aria-hidden="true" />{profile.available}</p>
+          <h1>{profile.headline}</h1>
+          <p className="hero__intro">{profile.intro}</p>
+          <div className="hero__cta">
+            <a className="btn" href="#contact">Start a project</a>
+            <a className="btn btn--ghost" href="#services">See what I do</a>
           </div>
-          <div className="topbar__title">
-            <strong>{profile.model}</strong>
-            <span>{profile.sub}</span>
-          </div>
+          <p className="hero__fact">
+            {profile.role}, shipping for clients in Australia, the US and the Philippines for {yrs} years.
+          </p>
         </div>
-        <div className="topbar__meta">
-          <div className="meta"><span>STATUS</span><Badge tone="ok">{profile.status}</Badge></div>
-          <div className="meta"><span>UPTIME</span><em>{profile.uptime}</em></div>
-          <a className="topbar__hire" href="#hire">{profile.hire} ↗</a>
+        <Peel />
+      </div>
+    </section>
+  )
+}
+
+function Stack() {
+  return (
+    <section className="stack" aria-label="Tools I work with">
+      <div className="wrap">
+        <p className="stack__lead">Tools I use in production</p>
+        <ul className="stack__list">
+          {stack.map((s) => (
+            <li key={s.name}><img src={s.icon} alt="" />{s.name}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function Services() {
+  return (
+    <section className="section" id="services">
+      <div className="wrap">
+        <div className="section__head">
+          <h2>What I can take off your plate</h2>
+          <p>Most developers stop at the code. I also look after the hosting, the security and the 3am problems, so you deal with one person instead of three.</p>
         </div>
-      </header>
+        <div className="services">
+          {services.map((s) => (
+            <article key={s.id} className={`service${s.lead ? ' service--lead' : ''}`}>
+              <h3>{s.title}</h3>
+              <p>{s.pitch}</p>
+              <ul>{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
-      <main>
-        {/* ── hero: identity + parts index ─────────────────────── */}
-        <section className="hero" aria-label="rob">
-          <div className="hero__grid" aria-hidden="true" />
+function About() {
+  return (
+    <section className="about">
+      <div className="wrap about__grid">
+        <blockquote className="about__quote">
+          The code is only half of it. Servers, migrations, security and backups are the other half, and both have to hold.
+        </blockquote>
+        <div className="about__body">
+          {profile.bio.map((p, i) => <p key={i}>{p}</p>)}
+          <a className="link" href="#experience">See the full record</a>
+        </div>
+      </div>
+    </section>
+  )
+}
 
-          <div className="hero__inner">
-            <div className="hero__id">
-              <span className="eyebrow">WEB DEVELOPER · SINCE 2009</span>
-              <h1 className="hero__name">{profile.name}</h1>
-              <p className="hero__sub">{profile.sub}</p>
-              <p className="hero__bio">{profile.bio[0]}</p>
-              <div className="hero__actions">
-                <a className="btn btn--hire" href="#hire">{profile.hire} ↗</a>
-              </div>
-            </div>
+function Process() {
+  return (
+    <section className="section section--tint" id="process">
+      <div className="wrap">
+        <div className="section__head">
+          <h2>How a project runs</h2>
+          <p>Clear steps, a written scope and a staging site you can click through. You always know where things stand.</p>
+        </div>
+        <ol className="steps">
+          {process.map((s, i) => (
+            <li key={s.title}>
+              <span className="steps__n" aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
 
-            <div className="hero__panels">
-              <div className="panel">
-                <div className="panel__head"><span>WORK LOAD</span><span className="card__no">R-09 · REV C</span></div>
-                <div className="gauges">
-                  {gauges.map((g) => (
-                    <div className="gauge" key={g.label}>
-                      <span className="gauge__label">{g.label}</span>
-                      <span className="gauge__val"><strong>{g.value}</strong><em>{g.unit}</em></span>
-                      <span className="gauge__sub">{g.sub}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="panel__head"><span>FOCUS</span><span className="card__no">03</span></div>
-                <div className="focus">
-                  {focus.map((f) => <span className="focus__chip" key={f}>{f}</span>)}
-                </div>
-              </div>
-
-              <div className="panel">
-                <div className="panel__head"><span>THE STACK</span><span className="card__no">05</span></div>
-                <ul className="subs">
-                  {subsystems.map((s) => (
-                    <li key={s.n}>
-                      <span className="subs__no">{s.n}</span>
-                      <span className="subs__name">{s.name}</span>
-                      <Badge tone={s.tone}>{s.tag}</Badge>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+function Experience() {
+  const ticks = []
+  for (let y = YEAR_FROM; y <= YEAR_TO; y += 1) if ((y - YEAR_FROM) % 3 === 0) ticks.push(y)
+  return (
+    <section className="section" id="experience">
+      <div className="wrap">
+        <div className="section__head">
+          <h2>Six teams, one unbroken line since 2008</h2>
+          <p>Remote and agency roles across three countries, including eleven years leading web development at StratusClear.</p>
+        </div>
+        <div className="timeline">
+          <div className="timeline__axis" aria-hidden="true">
+            {ticks.map((y) => (
+              <span key={y} style={{ left: `${((y - YEAR_FROM) / years) * 100}%` }}>{y}</span>
+            ))}
           </div>
-
-          <a className="hero__scroll" href="#stack">
-            <span>SCROLL · THE STACK, LAYER BY LAYER</span>
-            <i />
-          </a>
-        </section>
-
-        {/* ── the stack: P.01 -> P.05, animated ─────────────────── */}
-        <PartsShowcase />
-
-        {/* ── about ─────────────────────────────────────────── */}
-        <section className="band" id="about">
-          <div className="band__grid reveal">
-            <div>
-              <span className="eyebrow">ABOUT · R-09</span>
-              <h2 className="band__head">the work, plainly.</h2>
-              {profile.bio.map((p, i) => <p className="band__para" key={i}>{p}</p>)}
-            </div>
-            <div className="caps">
-              {capabilities.map((c) => (
-                <div className="cap" key={c.head}>
-                  <span className="cap__head">{c.head}</span>
-                  <p className="cap__body">{c.body}</p>
+          <ol className="timeline__rows">
+            {ledger.map((r) => (
+              <li key={r.org} className="tl">
+                <div className="tl__bar" aria-hidden="true">
+                  <i style={{ left: `${((r.start - YEAR_FROM) / years) * 100}%`, width: `${(Math.max(1, r.end - r.start) / years) * 100}%` }} />
                 </div>
-              ))}
-              <div className="stacklogos" aria-label="technologies I work with">
-                <span className="stacklogos__head">IN PRODUCTION WITH</span>
-                <StackLogos />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── record ────────────────────────────────────────── */}
-        <section className="band band--alt" id="record">
-          <div className="band__head-row reveal">
-            <span className="eyebrow">RECORD · 2008 → 2026</span>
-            <h2 className="band__head">six teams, one line.</h2>
-          </div>
-          <ol className="ledger reveal">
-            {ledger.map((row) => (
-              <li className="ledger__row" key={row.org}>
-                <span className="ledger__years">{row.years}</span>
-                <div className="ledger__main">
-                  <strong className="ledger__org">{row.org}</strong>
-                  <span className="ledger__role">{row.role}</span>
-                  <span className="ledger__place">{row.place}</span>
-                  <p className="ledger__note">{row.note}</p>
+                <div className="tl__text">
+                  <p className="tl__years">{r.years}</p>
+                  <h3>{r.org}</h3>
+                  <p className="tl__role">{r.role}, {r.place}</p>
+                  <p className="tl__note">{r.note}</p>
                 </div>
               </li>
             ))}
           </ol>
-        </section>
+        </div>
+      </div>
+    </section>
+  )
+}
 
-        {/* ── hire ──────────────────────────────────────────── */}
-        <section className="hire" id="hire">
-          <div className="hire__inner reveal">
-            <span className="eyebrow">HIRE ME</span>
-            <h2 className="hire__head">got something that needs to run on the web?</h2>
-            <p className="hire__body">{profile.closing}</p>
-            <div className="hire__links">
-              <a className="btn btn--hire" href="#contact">{profile.hire} ↗</a>
-            </div>
-            <p className="hire__meta">{profile.status}</p>
+function Contact() {
+  const [state, setState] = useState('idle')
+  const onSubmit = async (e) => {
+    e.preventDefault()
+    setState('sending')
+    try {
+      const res = await fetch(FORM_ACTION, {
+        method: 'POST',
+        body: new FormData(e.currentTarget),
+        headers: { Accept: 'application/json' },
+      })
+      if (!res.ok) throw new Error()
+      e.target.reset()
+      setState('sent')
+    } catch {
+      setState('error')
+    }
+  }
+  return (
+    <section className="contact" id="contact">
+      <div className="wrap contact__grid">
+        <div className="contact__intro">
+          <h2>Tell me what you're building</h2>
+          <p>{profile.closing}</p>
+          <p>A short brief is enough. I reply within one business day.</p>
+          <ul className="contact__best">
+            <li>New builds</li><li>Audits</li><li>Headless</li><li>Care & hosting</li><li>AI automation</li>
+          </ul>
+        </div>
+
+        <form className="form" action={FORM_ACTION} method="POST" onSubmit={onSubmit}>
+          <div className="form__row">
+            <label>Your name<input type="text" name="name" autoComplete="name" required /></label>
+            <label>Email<input type="email" name="email" autoComplete="email" required /></label>
           </div>
-        </section>
-
-        {/* ── contact ───────────────────────────────────────── */}
-        <section className="band contact" id="contact">
-          <div className="contact__grid reveal">
-            <div className="contact__intro">
-              <span className="eyebrow">CONTACT</span>
-              <h2 className="band__head">tell me what you're building.</h2>
-              <p className="band__para">A short brief is enough. Expect a reply within one business day.</p>
-              <p className="contact__direct">
-                <span className="stacklogos__head">BEST FOR</span>
-                <span className="contact__tag">builds · audits · headless · AI automation</span>
-              </p>
-            </div>
-
-            <form className="cform" action="https://formspree.io/f/mjgpykra" method="POST">
-              <div className="cform__row">
-                <label className="field">
-                  <span>YOUR NAME</span>
-                  <input type="text" name="name" placeholder="John Doe" required />
-                </label>
-                <label className="field">
-                  <span>EMAIL ADDRESS</span>
-                  <input type="email" name="email" placeholder="john@example.com" required />
-                </label>
-              </div>
-              <div className="cform__row">
-                <label className="field">
-                  <span>SERVICE</span>
-                  <select name="service" defaultValue="">
-                    <option value="">Select a service</option>
-                    <option value="wordpress">WordPress Development</option>
-                    <option value="woocommerce">WooCommerce Development</option>
-                    <option value="plugin">Custom Plugin Development</option>
-                    <option value="maintenance">Website Maintenance</option>
-                    <option value="speed">Speed Optimization</option>
-                    <option value="php">PHP Development</option>
-                    <option value="other">Other</option>
-                  </select>
-                </label>
-                <label className="field">
-                  <span>BUDGET (USD)</span>
-                  <select name="budget" defaultValue="">
-                    <option value="">Select budget range</option>
-                    <option value="500-1000">$500 - $1,000</option>
-                    <option value="1000-2500">$1,000 - $2,500</option>
-                    <option value="2500-5000">$2,500 - $5,000</option>
-                    <option value="5000+">$5,000+</option>
-                    <option value="not-sure">Not sure yet</option>
-                  </select>
-                </label>
-              </div>
-              <label className="field">
-                <span>PROJECT DETAILS</span>
-                <textarea name="message" rows="5" placeholder="Tell me about your project, goals, and timeline..." required />
-              </label>
-              <button type="submit" className="btn btn--hire cform__send">SEND MESSAGE ↗</button>
-            </form>
+          <div className="form__row">
+            <label>What do you need?
+              <select name="service" defaultValue="">
+                <option value="">Choose one</option>
+                <option value="wordpress">WordPress development</option>
+                <option value="woocommerce">WooCommerce store</option>
+                <option value="headless">Headless or Astro build</option>
+                <option value="plugin">Custom plugin</option>
+                <option value="maintenance">Care, hosting or rescue</option>
+                <option value="speed">Speed optimisation</option>
+                <option value="ai">AI automation</option>
+                <option value="other">Something else</option>
+              </select>
+            </label>
+            <label>Budget (USD)
+              <select name="budget" defaultValue="">
+                <option value="">Choose a range</option>
+                <option value="500-1000">$500 – $1,000</option>
+                <option value="1000-2500">$1,000 – $2,500</option>
+                <option value="2500-5000">$2,500 – $5,000</option>
+                <option value="5000+">$5,000+</option>
+                <option value="not-sure">Not sure yet</option>
+              </select>
+            </label>
           </div>
-        </section>
+          <label>Project details
+            <textarea name="message" rows="5" placeholder="What you have now, what you want, and when you need it" required />
+          </label>
+          <button type="submit" className="btn btn--accent" disabled={state === 'sending'}>
+            {state === 'sending' ? 'Sending…' : 'Send message'}
+          </button>
+          <p className="form__note" role="status">
+            {state === 'sent' && 'Message sent. I will reply within one business day.'}
+            {state === 'error' && 'The message did not go through. Check your connection and send it again.'}
+          </p>
+        </form>
+      </div>
+    </section>
+  )
+}
+
+export default function App() {
+  useEffect(() => {
+    document.documentElement.classList.add('js')
+  }, [])
+  return (
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <Stack />
+        <Services />
+        <About />
+        <Process />
+        <Experience />
+        <Contact />
       </main>
-
-      <footer className="statusbar">
-        <span>WEB DEVELOPER · SINCE 2009</span>
-        <span>R-09 · {profile.name} · SINCE 2009</span>
-        <a href="#hire">{profile.hire} ↗</a>
+      <footer className="foot">
+        <div className="wrap foot__row">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span>{profile.role}, building for the web since {profile.since}</span>
+          <a href="#top">Back to top</a>
+        </div>
       </footer>
     </>
   )
