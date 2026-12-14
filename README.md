@@ -1,8 +1,10 @@
 # robdot
 
-Personal site for **rob** — web developer since 2009.
+Personal site for **Rob Concha**, senior web developer since 2009.
 
-PHP · JavaScript · headless CMS · WordPress/WooCommerce · React · DevOps · AI automation.
+WordPress / WooCommerce · headless (Astro, React) · custom PHP · hosting and DevOps · AI automation.
+
+All copy lives in `src/content.jsx`. The hero's draggable "site vs. engine" picture is `src/Peel.jsx`.
 
 ## Run locally
 

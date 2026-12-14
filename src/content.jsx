@@ -1,92 +1,102 @@
-// All editable copy + HUD data lives here.
+// All editable copy lives here. Change words here, not in App.jsx.
 
 export const profile = {
-  name: 'rob',
-  model: 'WEB DEV · R-09',
-  unit: 'ROBERT CONCHA',
-  sub: 'WEB DEVELOPER, SENIOR · PHP / JS / HEADLESS',
-  status: 'AVAILABLE · NEW PROJECTS',
-  uptime: 'SINCE 2009 · 16 YRS',
-  hire: 'HIRE ME',
+  name: 'Rob Concha',
+  short: 'Rob',
+  role: 'Senior web developer',
+  since: 2009,
+  headline: 'I build websites that keep working.',
+  intro:
+    'WordPress and WooCommerce stores, headless builds, custom PHP and the servers they run on. One senior developer who owns the whole thing, from the first commit to the 3am fix.',
+  available: 'Open to new projects',
   bio: [
-    'I build and run web applications that have to keep working — stores, CMS systems, headless setups, APIs. The work started in 2009 and has not stopped.',
-    'Eleven years at one senior role taught me that the code is only half of it: servers, migrations, security and backups are the other half, and both have to hold.',
+    'I build and run web applications that have to keep working: stores, CMS systems, headless setups, APIs. The work started in 2009 and has not stopped.',
+    'Eleven years as the senior developer at one company taught me that the code is only half of it. Servers, migrations, security and backups are the other half, and both have to hold.',
   ],
-  closing: 'New build, audit, headless migration, or a store that needs someone who also owns the servers it runs on — one message is enough to start.',
+  closing:
+    'A new build, an audit, a headless migration, or a store that needs someone who also owns the servers it runs on. One message is enough to start.',
 }
 
-// ── hero KPIs (the two numbers on the top-right panel) ──────────────
-export const gauges = [
-  { label: 'IN PRODUCTION', value: '17', unit: 'YRS', sub: 'SINCE 2009 · CONTINUOUS' },
-  { label: 'OPEN TO WORK', value: '100', unit: '%', sub: 'BUILDS · AUDITS · HEADLESS' },
-]
-
-// focus chips under the KPIs
-export const focus = ['BUILD', 'OPERATE', 'HEADLESS']
-
-// the stack, with status — job-related, framed as subsystems
-export const subsystems = [
-  { n: '01', name: 'PHP + EXPRESS CORE', tag: 'PROD', tone: 'ok' },
-  { n: '02', name: 'WORDPRESS / WOOCOMMERCE', tag: 'PROD', tone: 'ok' },
-  { n: '03', name: 'HEADLESS + ASTRO', tag: 'READY', tone: 'ok' },
-  { n: '04', name: 'REACT / JS FRONT-END', tag: 'LIVE', tone: 'ok' },
-  { n: '05', name: 'DEVOPS · AWS · CLOUDFLARE', tag: 'OK', tone: 'warn' },
-  { n: '06', name: 'AI AUTOMATION', tag: 'LIVE', tone: 'ok' },
-]
-
-// parts (no spider): P.01 -> P.05
-export const parts = [
+// What a client can hire Rob for. `lead` is shown larger.
+export const services = [
   {
-    no: 'P.01', name: 'SHELL', spec: 'HTML · CSS',
-    detail: 'The surface. Interfaces that move at sixty frames and still read on the phone they were not designed for.',
+    id: 'woo',
+    title: 'WordPress & WooCommerce builds',
+    lead: true,
+    pitch:
+      'Custom themes and plugins for stores and company sites that your team can actually edit. No page-builder bloat, no plugin pile-ups.',
+    points: ['Custom themes & plugins', 'WooCommerce checkout, payments, subscriptions', 'Migrations from Magento, Joomla, Drupal'],
   },
   {
-    no: 'P.02', name: 'MOTION', spec: 'JS · REACT · AJAX',
-    detail: 'Anything that moves. Interaction that touches everything on the page — from jQuery-era sites to React and Astro islands.',
+    id: 'headless',
+    title: 'Headless & fast front ends',
+    pitch:
+      'Astro or React in front, your CMS behind. Pages that load fast and score well, without losing the editing experience.',
+    points: ['Astro & React front ends', 'Headless WordPress', 'Core Web Vitals & technical SEO'],
   },
   {
-    no: 'P.03', name: 'THE CORE', spec: 'PHP · EXPRESS · ASTRO',
-    detail: 'The engine behind it. Custom CMS, plugins, headless pipelines — the code businesses actually run on.',
+    id: 'ops',
+    title: 'Hosting, care & rescue',
+    pitch:
+      'Your site is slow, hacked, or one update away from breaking. I take over the servers, fix what is broken and keep it patched.',
+    points: ['WP Engine, Kinsta, DigitalOcean, AWS', 'Cloudflare, DNS, SSL, backups', 'Security clean-ups & monitoring'],
   },
   {
-    no: 'P.04', name: 'DATA', spec: 'SQL · NOSQL · APIs',
-    detail: 'Schemas, migrations and queries for stores and member systems — indexed, backed up, not surprising at 3am.',
-  },
-  {
-    no: 'P.05', name: 'THE WEB', spec: 'SINCE 2009',
-    detail: 'What it all adds up to. Years of shipping, troubleshooting and not letting it break the web itself, held together.',
+    id: 'ai',
+    title: 'AI automation',
+    pitch:
+      'Content and marketing workflows that run themselves: LLMs wired into your CMS, CRM and inbox with APIs and scheduled jobs.',
+    points: ['LLM integrations & prompt pipelines', 'API-driven automations', 'Scheduled jobs & reporting'],
   },
 ]
 
+// A real sequence, so it is numbered.
+export const process = [
+  { title: 'Send a short brief', body: 'What you have, what is wrong, what you want. A paragraph is fine. I reply within one business day.' },
+  { title: 'Quick call and quote', body: 'A short call, then a written scope with the price and dates, so you know what you get before anything starts.' },
+  { title: 'Build on staging', body: 'You follow progress on a private staging site and comment on the real thing, not on screenshots.' },
+  { title: 'Launch and keep it running', body: 'I handle the move to production, DNS and SSL, then stay on for care and hosting if you want.' },
+]
+
+// Career, oldest first. start/end drive the timeline bars.
 export const ledger = [
   {
-    years: '2008 – 2010', role: 'PHP Developer', org: 'SIM Internet Marketing', place: 'PH',
-    note: 'Led small and medium projects from planning to deployment — CMS and e-commerce builds, payment gateways, third-party integrations.',
+    start: 2008, end: 2010, years: '2008 – 2010', role: 'PHP Developer', org: 'SIM Internet Marketing', place: 'Philippines',
+    note: 'Led small and medium projects from planning to deployment: CMS and e-commerce builds, payment gateways, third-party integrations.',
   },
   {
-    years: '2010 – 2011', role: 'Web Developer, remote', org: 'Requisite IT', place: 'Sydney, AU',
+    start: 2010, end: 2011, years: '2010 – 2011', role: 'Web Developer, remote', org: 'Requisite IT', place: 'Sydney, Australia',
     note: 'Built an in-house CMS in SilverStripe that stitched two e-commerce systems together; owned design, core features and the docs.',
   },
   {
-    years: '2011 – 2012', role: 'Web Developer / DevOps, remote', org: 'Empowered Entrepreneurs Inc.', place: 'USA',
-    note: 'Sales funnels, landing pages and membership sites — WordPress, WooCommerce, plus the servers underneath them.',
+    start: 2011, end: 2012, years: '2011 – 2012', role: 'Web Developer & DevOps, remote', org: 'Empowered Entrepreneurs Inc.', place: 'USA',
+    note: 'Sales funnels, landing pages and membership sites in WordPress and WooCommerce, plus the servers underneath them.',
   },
   {
-    years: '2013 – 2014', role: 'Web Developer / Designer, remote', org: 'Cosmic Labs', place: 'USA',
+    start: 2013, end: 2014, years: '2013 – 2014', role: 'Web Developer & Designer, remote', org: 'Cosmic Labs', place: 'USA',
     note: 'Full-stack across WordPress, Joomla and Drupal: custom applications, back ends, API integrations, deployment.',
   },
   {
-    years: '2014 – 2025', role: 'Senior Web Developer · Lead since 2015', org: 'StratusClear', place: 'USA',
-    note: 'Eleven years across complex WooCommerce stores, corporate and education sites, custom apps and headless CMS. Plus the DevOps side — WP Engine, Kinsta, DigitalOcean, AWS, Cloudflare, DNS, SSL, migrations, production fire-fighting.',
+    start: 2014, end: 2025, years: '2014 – 2025', role: 'Senior Web Developer, lead from 2015', org: 'StratusClear', place: 'USA',
+    note: 'Eleven years across complex WooCommerce stores, corporate and education sites, custom apps and headless CMS. Plus the DevOps side: WP Engine, Kinsta, DigitalOcean, AWS, Cloudflare, DNS, SSL, migrations and production fire-fighting.',
   },
   {
-    years: '2026', role: 'Web Specialist', org: 'Melleka Marketing', place: 'Los Angeles, USA',
+    start: 2026, end: 2027, years: '2026 – now', role: 'Web Specialist', org: 'Melleka Marketing', place: 'Los Angeles, USA',
     note: 'Agency work: WordPress builds and maintenance, performance and technical SEO, plus AI-powered automations for marketing workflows.',
   },
 ]
 
-export const capabilities = [
-  { head: 'BUILD', body: 'PHP · Express · Astro · JavaScript · custom WordPress themes & plugins · headless CMS · WooCommerce & Magento · SQL & NoSQL · API integrations' },
-  { head: 'AUTOMATE', body: 'AI-powered marketing & content workflows · API-driven automations · scheduled jobs · LLM integrations · prompt pipelines' },
-  { head: 'OPERATE', body: 'server administration · WP Engine, Kinsta, DigitalOcean, AWS · DNS & SSL · Cloudflare · migrations · backups · security · performance · production troubleshooting' },
+export const stack = [
+  { name: 'PHP', icon: 'php.svg' },
+  { name: 'WordPress', icon: 'wordpress.svg' },
+  { name: 'React', icon: 'react.svg' },
+  { name: 'JavaScript', icon: 'javascript.svg' },
+  { name: 'Astro', icon: 'astro.svg' },
+  { name: 'Tailwind CSS', icon: 'tailwindcss.svg' },
+  { name: 'Node.js', icon: 'nodedotjs.svg' },
+  { name: 'MySQL', icon: 'mysql.svg' },
+  { name: 'Cloudflare', icon: 'cloudflare.svg' },
+  { name: 'DigitalOcean', icon: 'digitalocean.svg' },
+  { name: 'Kinsta', icon: 'kinsta.svg' },
+  { name: 'AI automation', icon: 'ai.svg' },
 ]
