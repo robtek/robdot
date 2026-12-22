@@ -28,15 +28,15 @@ export const work = {
   },
   projects: [
     {
-      name: 'DesBio', url: 'https://desbio.com', kind: 'WooCommerce, wholesale',
+      name: 'DesBio', url: 'https://desbio.com', kind: 'WooCommerce, wholesale', at: 'StratusClear',
       body: 'A wholesale store for business buyers, with custom product catalogs, bulk pricing and a checkout tuned for B2B orders.',
     },
     {
-      name: 'DBscript', url: 'https://dbscript.com', kind: 'WooCommerce, membership',
+      name: 'DBscript', url: 'https://dbscript.com', kind: 'WooCommerce, membership', at: 'StratusClear',
       body: 'An online store with memberships built in: subscription payments and content only members can open.',
     },
     {
-      name: 'University of Utah, CSME', url: 'https://csme.utah.edu', kind: 'WordPress, custom job board',
+      name: 'University of Utah, CSME', url: 'https://csme.utah.edu', kind: 'WordPress, custom job board', at: 'StratusClear',
       body: 'A custom job board for the Center for Science and Mathematics Education, with advanced filtering, application tracking and employer dashboards.',
     },
     {
@@ -46,8 +46,8 @@ export const work = {
   ],
   // From Rob's public Upwork profile, December 2026.
   upwork: {
-    quote: 'Rob is a pleasure to work with – fast, reliable, and friendly!',
-    source: 'Upwork client, WordPress project, 2012',
+    quote: 'Rob completed our Australian-based company website project on time with high quality customisations.',
+    source: 'Upwork client, Joomla project, 2015',
     facts: ['Top Rated on Upwork', '100% Job Success score', '11,000+ hours worked'],
   },
 }

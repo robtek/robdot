@@ -275,6 +275,7 @@ a { color: inherit; }
 .projects h3 a { display: inline-block; padding: .3rem 0; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .projects h3 a:hover { color: var(--cobalt); }
 .projects__kind { color: var(--cobalt); font-weight: 500; }
+.projects__at { color: var(--ink-2); font-size: .95rem; }
 .projects li > p { color: var(--ink-2); max-width: 40em; }
 .projects__note { margin-top: 1.2rem; color: var(--ink-2); font-size: .95rem; }
 

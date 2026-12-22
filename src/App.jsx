@@ -109,6 +109,7 @@ function Work() {
               <div>
                 <h3><a href={p.url} target="_blank" rel="noreferrer">{p.name}</a></h3>
                 <p className="projects__kind">{p.kind}</p>
+                {p.at && <p className="projects__at">Built at {p.at}</p>}
               </div>
               <p>{p.body}</p>
             </li>
