@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { profile, services, process, ledger, stack } from './content.jsx'
+import { profile, work, services, process, ledger, stack } from './content.jsx'
 import Peel from './Peel.jsx'
 
 const FORM_ACTION = 'https://formspree.io/f/mjgpykra'
@@ -10,6 +10,7 @@ const years = YEAR_TO - YEAR_FROM
 function Nav() {
   const [open, setOpen] = useState(false)
   const links = [
+    ['#work', 'Work'],
     ['#services', 'Services'],
     ['#process', 'How it works'],
     ['#experience', 'Experience'],
@@ -49,7 +50,7 @@ function Hero() {
           <p className="hero__intro">{profile.intro}</p>
           <div className="hero__cta">
             <a className="btn" href="#contact">Start a project</a>
-            <a className="btn btn--ghost" href="#services">See what I do</a>
+            <a className="btn btn--ghost" href="#work">See my work</a>
           </div>
           <p className="hero__fact">
             {profile.role}, shipping for clients in Australia, the US and the Philippines for {yrs} years.
@@ -71,6 +72,57 @@ function Stack() {
             <li key={s.name}><img src={s.icon} alt="" />{s.name}</li>
           ))}
         </ul>
+      </div>
+    </section>
+  )
+}
+
+function Work() {
+  const { feature, projects, upwork } = work
+  return (
+    <section className="section section--tint" id="work">
+      <div className="wrap">
+        <div className="section__head">
+          <h2>Work I'm proud of</h2>
+          <p>One long run at StratusClear, and a few of the sites I have built for clients in the US and Australia.</p>
+        </div>
+
+        <article className="feature">
+          <div className="feature__intro">
+            <h3>{feature.name}</h3>
+            <p className="feature__years">{feature.years}</p>
+            <p>{feature.summary}</p>
+          </div>
+          <div className="feature__half">
+            <h4>In the code</h4>
+            <ul>{feature.code.map((p) => <li key={p}>{p}</li>)}</ul>
+          </div>
+          <div className="feature__half feature__half--servers">
+            <h4>On the servers</h4>
+            <ul>{feature.servers.map((p) => <li key={p}>{p}</li>)}</ul>
+          </div>
+        </article>
+
+        <ul className="projects">
+          {projects.map((p) => (
+            <li key={p.name}>
+              <div>
+                <h3><a href={p.url} target="_blank" rel="noreferrer">{p.name}</a></h3>
+                <p className="projects__kind">{p.kind}</p>
+              </div>
+              <p>{p.body}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="projects__note">Live sites change over time, so some may look different from when I worked on them.</p>
+
+        <figure className="review">
+          <blockquote>“{upwork.quote}”</blockquote>
+          <figcaption>
+            <p>{upwork.source}</p>
+            <ul>{upwork.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+          </figcaption>
+        </figure>
       </div>
     </section>
   )
@@ -144,8 +196,8 @@ function Experience() {
     <section className="section" id="experience">
       <div className="wrap">
         <div className="section__head">
-          <h2>Six teams, one unbroken line since 2008</h2>
-          <p>Remote and agency roles across three countries, including eleven years leading web development at StratusClear.</p>
+          <h2>Six teams since 2008</h2>
+          <p>Remote and agency roles across three countries, including eleven years at StratusClear.</p>
         </div>
         <div className="timeline">
           <div className="timeline__axis" aria-hidden="true">
@@ -260,6 +312,7 @@ export default function App() {
       <main>
         <Hero />
         <Stack />
+        <Work />
         <Services />
         <About />
         <Process />

@@ -4,17 +4,52 @@ export const profile = {
   name: 'Rob',
   short: 'Rob',
   role: 'Senior web developer',
-  since: 2009,
+  since: 2008,
   headline: 'I build websites that keep working.',
   intro:
     'WordPress and WooCommerce stores, headless builds, custom PHP and the servers they run on. One senior developer who owns the whole thing, from the first commit to the 3am fix.',
   available: 'Open to new projects',
   bio: [
-    'I build and run web applications that have to keep working: stores, CMS systems, headless setups, APIs. The work started in 2009 and has not stopped.',
-    'Eleven years as the senior developer at one company taught me that the code is only half of it. Servers, migrations, security and backups are the other half, and both have to hold.',
+    'I build and run web applications that have to keep working: stores, CMS systems, headless setups, APIs. My first developer job was in 2008.',
+    'For eleven years I was at StratusClear, where I led web development from 2015 and looked after production as well as the builds. That is still how I like to work: one person who knows the whole site.',
   ],
   closing:
     'A new build, an audit, a headless migration, or a store that needs someone who also owns the servers it runs on. One message is enough to start.',
+}
+
+// Client work. `feature` is the long-running role; `projects` are individual sites.
+export const work = {
+  feature: {
+    name: 'StratusClear',
+    years: '2014 – 2025',
+    summary: 'Eleven years as senior web developer, leading web development from 2015. I built the sites and looked after the servers they ran on.',
+    code: ['Complex WooCommerce stores', 'Corporate and education sites', 'Custom web applications', 'Headless CMS builds'],
+    servers: ['WP Engine, Kinsta, DigitalOcean, AWS', 'Cloudflare, DNS and SSL', 'Site and server migrations', 'Production fire-fighting'],
+  },
+  projects: [
+    {
+      name: 'DesBio', url: 'https://desbio.com', kind: 'WooCommerce, wholesale',
+      body: 'A wholesale store for business buyers, with custom product catalogs, bulk pricing and a checkout tuned for B2B orders.',
+    },
+    {
+      name: 'DBscript', url: 'https://dbscript.com', kind: 'WooCommerce, membership',
+      body: 'An online store with memberships built in: subscription payments and content only members can open.',
+    },
+    {
+      name: 'University of Utah, CSME', url: 'https://csme.utah.edu', kind: 'WordPress, custom job board',
+      body: 'A custom job board for the Center for Science and Mathematics Education, with advanced filtering, application tracking and employer dashboards.',
+    },
+    {
+      name: 'Sunset Fencing', url: 'https://sunsetfencing.com.au', kind: 'WordPress, company site',
+      body: 'A site for an Australian fencing company, with a service showcase, project gallery and quote requests.',
+    },
+  ],
+  // From Rob's public Upwork profile, December 2026.
+  upwork: {
+    quote: 'Rob is a pleasure to work with – fast, reliable, and friendly!',
+    source: 'Upwork client, WordPress project, 2012',
+    facts: ['Top Rated on Upwork', '100% Job Success score', '11,000+ hours worked'],
+  },
 }
 
 // What a client can hire Rob for. `lead` is shown larger.
@@ -81,7 +116,7 @@ export const ledger = [
     note: 'Eleven years across complex WooCommerce stores, corporate and education sites, custom apps and headless CMS. Plus the DevOps side: WP Engine, Kinsta, DigitalOcean, AWS, Cloudflare, DNS, SSL, migrations and production fire-fighting.',
   },
   {
-    start: 2026, end: 2027, years: '2026 – now', role: 'Web Specialist', org: 'Melleka Marketing', place: 'Los Angeles, USA',
+    start: 2026, end: 2026, years: 'Jun – Oct 2026', role: 'Web Specialist', org: 'Melleka Marketing', place: 'Los Angeles, USA',
     note: 'Agency work: WordPress builds and maintenance, performance and technical SEO, plus AI-powered automations for marketing workflows.',
   },
 ]
