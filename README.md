@@ -1,6 +1,6 @@
 # robdot
 
-Personal site for **Rob**, senior web developer since 2009.
+Personal site for **Rob**, senior web developer since 2008.
 
 WordPress / WooCommerce · headless (Astro, React) · custom PHP · hosting and DevOps · AI automation.
 
